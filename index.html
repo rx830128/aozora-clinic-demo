@@ -62,7 +62,7 @@
   }
   .intro .en{
     font-size:.66rem;letter-spacing:.5em;color:var(--gold-dim);text-transform:uppercase;padding-left:.5em;
-    opacity:0;animation:introRise .9s .5s ease forwards;
+    opacity:0;transform:translateY(12px);animation:introRise .9s .5s ease forwards;
   }
   .intro .rule{width:1px;height:0;background:var(--gold);animation:ruleGrow .9s .35s cubic-bezier(.77,0,.18,1) forwards}
   @keyframes introRise{to{opacity:1;transform:none}}
@@ -78,31 +78,36 @@
     position:fixed;top:0;left:0;right:0;z-index:1000;
     display:flex;align-items:center;justify-content:space-between;
     padding:18px 34px;
-    transition:background .5s ease, padding .5s ease, box-shadow .5s ease;
+    transition:background-color .5s ease, box-shadow .5s ease;
   }
   header.scrolled{
     background:rgba(246,250,251,.92);
     backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    padding:11px 34px;
     box-shadow:0 2px 22px rgba(31,58,64,.08);
   }
-  .brand{display:flex;align-items:center;gap:11px;color:var(--paper)}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--paper);transform-origin:left center;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+  header.scrolled .brand{transform:scale(.92)}
   .brand .mark{width:36px;height:36px;flex:none}
   .brand .jp{font-family:var(--serif);font-size:1.14rem;letter-spacing:.04em;font-weight:700}
   nav{display:flex;align-items:center;gap:32px}
   nav a{position:relative;color:var(--paper);font-size:.85rem;letter-spacing:.1em;opacity:.9;transition:opacity .3s,color .3s;padding:4px 0}
   nav a:not(.btn-reserve)::after{
     content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);
-    transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.77,0,.18,1);
+    transform:scaleX(0);transform-origin:right;transition:transform .22s cubic-bezier(.23,1,.32,1);
   }
-  nav a:not(.btn-reserve):hover::after{transform:scaleX(1);transform-origin:left}
-  nav a:hover{opacity:1;color:var(--gold-dim)}
+  @media (hover: hover) and (pointer: fine){
+    nav a:not(.btn-reserve):hover::after{transform:scaleX(1);transform-origin:left}
+    nav a:hover{opacity:1;color:var(--gold-dim)}
+  }
   .btn-reserve{
     background:var(--gold);color:#fff;
     padding:10px 22px;border-radius:10px;font-size:.82rem;letter-spacing:.06em;font-weight:700;
     box-shadow:0 8px 18px rgba(61,157,179,.32);transition:transform .25s,background .25s;
   }
-  .btn-reserve:hover{transform:translateY(-2px);background:var(--gold-dim)}
+  @media (hover: hover) and (pointer: fine){
+    .btn-reserve:hover{transform:translateY(-2px);background:var(--gold-dim)}
+  }
+  .btn-reserve:active{transform:scale(.97);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
   .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px;z-index:1200}
   .nav-toggle span{width:26px;height:2px;border-radius:3px;background:var(--paper);transition:.3s}
 
@@ -153,9 +158,12 @@
     transition:transform .25s,box-shadow .25s,background .25s,color .25s,border-color .25s;
   }
   .btn-primary{background:var(--gold);color:#fff;box-shadow:0 12px 26px rgba(61,157,179,.32)}
-  .btn-primary:hover{transform:translateY(-3px);background:var(--gold-dim);box-shadow:0 16px 32px rgba(61,157,179,.4)}
   .btn-outline{background:#fff;color:var(--gold-dim);border:1.5px solid var(--line)}
-  .btn-outline:hover{transform:translateY(-3px);border-color:var(--gold)}
+  @media (hover: hover) and (pointer: fine){
+    .btn-primary:hover{transform:translateY(-3px);background:var(--gold-dim);box-shadow:0 16px 32px rgba(61,157,179,.4)}
+    .btn-outline:hover{transform:translateY(-3px);border-color:var(--gold)}
+  }
+  .btn:active{transform:scale(.97);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 
   /* ================= section base ================= */
   section{position:relative;padding:130px 0}
@@ -198,11 +206,13 @@
   /* ================= marquee（院内・設備写真の帯） ================= */
   .marquee{padding:0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .marquee-track{display:flex;width:max-content;animation:marquee 44s linear infinite}
-  .marquee:hover .marquee-track{animation-play-state:paused}
   .marquee figure{width:330px;height:230px;flex-shrink:0;overflow:hidden;position:relative}
-  .marquee img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease;filter:saturate(.96)}
-  .marquee figure:hover img{transform:scale(1.06)}
+  .marquee img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.23,1,.32,1);filter:saturate(.96)}
   .marquee figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(61,157,179,.1)}
+  @media (hover: hover) and (pointer: fine){
+    .marquee:hover .marquee-track{animation-play-state:paused}
+    .marquee figure:hover img{transform:scale(1.06)}
+  }
   @keyframes marquee{to{transform:translateX(-50%)}}
 
   /* ================= makers（院長・スタッフ・交互レイアウト） ================= */
@@ -235,12 +245,14 @@
   .course{
     position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
     box-shadow:0 12px 30px rgba(31,58,64,.06);
-    transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .5s;
+    transition:transform .3s cubic-bezier(.23,1,.32,1),box-shadow .3s,border-color .3s;
   }
-  .course:hover{transform:translateY(-10px);border-color:rgba(61,157,179,.5);box-shadow:0 26px 52px rgba(31,58,64,.14)}
   .course .ph{height:200px;overflow:hidden;position:relative}
-  .course .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-  .course:hover .ph img{transform:scale(1.07)}
+  .course .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+  @media (hover: hover) and (pointer: fine){
+    .course:hover{transform:translateY(-10px);border-color:rgba(61,157,179,.5);box-shadow:0 26px 52px rgba(31,58,64,.14)}
+    .course:hover .ph img{transform:scale(1.07)}
+  }
   .course .num{
     position:absolute;top:12px;left:18px;z-index:2;
     font-family:var(--serif);font-size:2.5rem;color:#fff;font-weight:700;text-shadow:0 2px 12px rgba(31,58,64,.55);
@@ -270,15 +282,17 @@
   .collage .c4{grid-column:5/9;height:370px;margin-top:38px}
   .collage .c5{grid-column:9/13;height:290px}
   .collage figure{position:relative;overflow:hidden;border-radius:14px}
-  .collage img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
-  .collage figure:hover img{transform:scale(1.05)}
+  .collage img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.23,1,.32,1)}
   .collage figcaption{
     position:absolute;left:0;bottom:0;right:0;z-index:4;
     padding:38px 20px 15px;font-family:var(--serif);font-size:.82rem;letter-spacing:.16em;color:#fff;font-weight:700;
     background:linear-gradient(transparent,rgba(31,58,64,.72));
     opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;
   }
-  .collage figure:hover figcaption{opacity:1;transform:none}
+  @media (hover: hover) and (pointer: fine){
+    .collage figure:hover img{transform:scale(1.05)}
+    .collage figure:hover figcaption{opacity:1;transform:none}
+  }
 
   /* ================= info（診療時間・アクセス） ================= */
   .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
@@ -304,6 +318,8 @@
   .qa summary::after{content:"+";font-size:1.5rem;color:var(--gold);transition:transform .3s}
   .qa[open] summary::after{transform:rotate(45deg)}
   .qa .ans{padding:0 26px 22px 72px;color:var(--paper-dim);font-size:.92rem}
+  @keyframes ansIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .qa[open] .ans{animation:ansIn .25s cubic-bezier(.23,1,.32,1)}
 
   /* ================= cta ================= */
   .cta{position:relative;text-align:center;overflow:hidden;padding:150px 0;color:#fff}
@@ -314,9 +330,11 @@
   .cta p{margin:26px auto 40px;letter-spacing:.05em;opacity:.95;font-size:.98rem;max-width:600px}
   .cta-actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
   .cta .btn-primary{background:#fff;color:var(--gold-dim);box-shadow:0 14px 30px rgba(0,0,0,.16)}
-  .cta .btn-primary:hover{background:var(--bg-soft);color:var(--gold-dim)}
   .cta .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-  .cta .btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  @media (hover: hover) and (pointer: fine){
+    .cta .btn-primary:hover{background:var(--bg-soft);color:var(--gold-dim)}
+    .cta .btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  }
   .cta .tel{margin-top:32px;font-family:var(--serif);font-size:1.8rem;letter-spacing:.06em;color:#fff;font-weight:700}
   .cta .tel small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;opacity:.85;margin-top:8px;font-weight:400}
 
@@ -325,7 +343,9 @@
   footer .brand{justify-content:center;margin-bottom:16px}
   footer .foot-desc{font-size:.86rem;color:var(--paper-dim);max-width:440px;margin:0 auto}
   footer .fnav{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin:26px 0;font-size:.82rem;letter-spacing:.08em;color:var(--paper-dim)}
-  footer .fnav a:hover{color:var(--gold-dim)}
+  @media (hover: hover) and (pointer: fine){
+    footer .fnav a:hover{color:var(--gold-dim)}
+  }
   footer .copyright{font-size:.7rem;letter-spacing:.14em;color:var(--paper-dim);margin-top:22px;opacity:.7}
   .mock-flag{
     position:fixed;bottom:14px;left:14px;z-index:2600;
@@ -704,7 +724,8 @@
       var delay = parseFloat(el.dataset.delay) || 0;
       var from = { autoAlpha: 0 };
       var to = { autoAlpha: 1, duration: dur, delay: delay, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true } };
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        onComplete: function(){ gsap.set(el, { clearProps: 'transform' }); } };
       if (type === 'fade-up'){ from.y = 28; to.y = 0; }
       if (type === 'scale-in'){ from.scale = 0.92; to.scale = 1; }
       if (type === 'clip-y'){ from.clipPath = 'inset(100% 0 0 0)'; to.clipPath = 'inset(0% 0 0 0)'; }
@@ -723,7 +744,8 @@
       gsap.set(children, from);
       gsap.to(children, {
         autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out', stagger: st,
-        scrollTrigger: { trigger: parent, start: 'top 88%', once: true }
+        scrollTrigger: { trigger: parent, start: 'top 88%', once: true },
+        onComplete: function(){ gsap.set(children, { clearProps: 'transform' }); }
       });
     });
 
